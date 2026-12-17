@@ -12,7 +12,7 @@ export function CareerDetailPage() {
   const { cms, submitApplication } = useCms();
 
   const position = useMemo(() => {
-    return cms.careers.find((p) => p.slug === slug);
+    return cms.careers.find((p) => p.slug === slug && !p.isDraft);
   }, [cms.careers, slug]);
 
   const [form, setForm] = useState({

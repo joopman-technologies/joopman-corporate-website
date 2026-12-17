@@ -126,7 +126,9 @@ export default function App() {
                     <Route path="/careers/:slug" element={<CareerDetailPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/vision" element={<VisionPage />} />
-                    <Route path="/cms" element={<CmsManagerPage />} />
+                    {import.meta.env.DEV && (
+                      <Route path="/cms" element={<CmsManagerPage />} />
+                    )}
                     <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                     <Route path="/terms-of-use" element={<TermsOfUsePage />} />
                     <Route path="/accessibility" element={<AccessibilityPage />} />

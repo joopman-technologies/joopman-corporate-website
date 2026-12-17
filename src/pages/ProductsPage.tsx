@@ -524,12 +524,6 @@ export function ProductsPage() {
                       <p className="font-display text-xl font-semibold leading-snug tracking-tight text-white">
                         {product.name}
                       </p>
-
-                      <div className="border-t border-white/10 pt-3">
-                        <span className="font-mono text-[11px] tracking-[0.06em] text-neutral-400">
-                          Product photos coming soon
-                        </span>
-                      </div>
                     </div>
 
                     {/* Card Content: Title, Short Description, Size Selector, Availability, Quantity */}
