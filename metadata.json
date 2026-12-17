@@ -1,0 +1,8 @@
+{
+  "name": "Remix JOOPMAN — Design, Infrastructure \u0026 Technology",
+  "description": "JOOPMAN unites design, infrastructure and technology across the United States, Nigeria and South Africa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

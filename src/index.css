@@ -1,0 +1,677 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-hero: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-script: "Caveat", "Brush Script MT", cursive;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --color-joopman-yellow: #FFC400;
+  --color-joopman-orange: #E05206;
+  --color-joopman-orange-hover: #C24504;
+  --color-joopman-black: #0B0B0C;
+  --color-joopman-charcoal: #1A1A1C;
+  --color-joopman-slate: #2B2B2E;
+  --color-joopman-surface: #F6F6F4;
+  --color-joopman-border: #E5E5E2;
+  --color-joopman-muted: #5C5C60;
+}
+
+:root,
+html[data-theme='light'] {
+  color-scheme: light;
+  --jm-page-bg: #ffffff;
+  --jm-section-light: #ffffff;
+  --jm-section-beige: #f6f6f4;
+  --jm-card-bg: #ffffff;
+  --jm-card-nested-bg: #f6f6f4;
+  --jm-input-bg: #ffffff;
+  --jm-surface-hover: #f6f6f4;
+  --jm-border: #e5e5e2;
+  --jm-border-strong: #d4d4d0;
+  --jm-border-accent-hover: #0b0b0c;
+  --jm-text-heading: #0b0b0c;
+  --jm-text-body: #3a3a3e;
+  --jm-text-muted: #5c5c60;
+  --jm-topo-opacity-white: 0.07;
+  --jm-topo-opacity-beige: 0.05;
+  --jm-topo-filter: none;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --jm-page-bg: #0f1012;
+  --jm-section-light: #15171a;
+  --jm-section-beige: #1b1d21;
+  --jm-card-bg: #1f2226;
+  --jm-card-nested-bg: #1b1d21;
+  --jm-input-bg: #15171a;
+  --jm-surface-hover: #262a30;
+  --jm-border: rgba(255, 255, 255, 0.08);
+  --jm-border-strong: rgba(255, 255, 255, 0.16);
+  --jm-border-accent-hover: rgba(255, 255, 255, 0.3);
+  --jm-text-heading: #f2f2f2;
+  --jm-text-body: #d6d6d6;
+  --jm-text-muted: #9a9a9a;
+  --jm-topo-opacity-white: 0.05;
+  --jm-topo-opacity-beige: 0.05;
+  --jm-topo-filter: invert(1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--jm-text-body);
+    background-color: var(--jm-page-bg);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--jm-page-bg);
+    color: var(--jm-text-body);
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FFC400;
+    outline-offset: 3px;
+  }
+}
+
+/* Smooth 250ms colour cross-fade when switching between Day and Night mode */
+html.theme-transition,
+html.theme-transition body,
+html.theme-transition #root > div,
+html.theme-transition main,
+html.theme-transition main *:not(.joopman-topo-drift):not(.joopman-ken-burns):not(.joopman-ken-burns-banner) {
+  transition-property: background-color, color, border-color, text-decoration-color, fill, stroke !important;
+  transition-duration: 250ms !important;
+  transition-timing-function: ease !important;
+}
+
+html[data-theme='dark'] select option {
+  background-color: #1f2226;
+  color: #f2f2f2;
+}
+
+html[data-theme='dark'] select optgroup {
+  background-color: #1b1d21;
+  color: #9a9a9a;
+}
+
+@keyframes joopmanSuccessScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.joopman-success-scale-in {
+  animation: joopmanSuccessScaleIn 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@layer utilities {
+  /* --------------------------------------------------------------------------
+     NIGHT MODE — SCOPED TO LIGHT / WARM-BEIGE SECTIONS ONLY
+     Header, dark heroes, dark bands, dropdown panels, search overlay,
+     photo lightboxes, photos/captions, orange accents and footer stay intact.
+     Using :where(...) keeps specificity equal to Tailwind utilities so
+     hover:/group-hover: accents (e.g. #E05206, #FFC400) continue to work.
+     -------------------------------------------------------------------------- */
+
+  /* 1. Top-level light/white sections -> #15171a */
+  :where(html[data-theme='dark'] #main-content) > :where(section, article).bg-white,
+  :where(html[data-theme='dark'] #main-content > article.bg-white) > div.bg-white {
+    background-color: var(--jm-section-light);
+  }
+
+  /* 2. Top-level warm-beige sections -> #1b1d21 */
+  :where(html[data-theme='dark'] #main-content) > :where(section).bg-\[\#F6F6F4\],
+  :where(html[data-theme='dark'] #main-content) > :where(section, main).bg-neutral-50,
+  :where(html[data-theme='dark'] #main-content) > div.bg-neutral-100 {
+    background-color: var(--jm-section-beige);
+  }
+
+  /* 3. Cards & elevated boxes inside light/beige sections -> #1f2226 */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50, div.mx-auto))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(
+      .bg-white,
+      .bg-\[\#F6F6F4\],
+      .bg-neutral-50,
+      .bg-neutral-50\/50,
+      .bg-\[\#F9F9F8\]
+    ) {
+    background-color: var(--jm-card-bg);
+  }
+
+  /* Nested sub-panels inside cards (e.g. CEI field checkpoints, Products qty stepper & notice) -> #1b1d21 */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50))
+    :where(article.bg-white, div.bg-white)
+    :is(.bg-\[\#F6F6F4\], .bg-neutral-50, .bg-\[\#F9F9F8\]) {
+    background-color: var(--jm-card-nested-bg);
+  }
+
+  /* 4. Form controls inside light/beige sections -> #15171a input surface */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(input, select, textarea):not([type='checkbox']):not([type='radio']):not(.bg-transparent) {
+    background-color: var(--jm-input-bg);
+    color: var(--jm-text-heading);
+    border-color: var(--jm-border-strong);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(input, textarea)::placeholder {
+    color: var(--jm-text-muted);
+  }
+
+  /* 5. Grid divider wrappers, neutral chips, and hairline separators */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    .bg-\[\#E5E5E2\] {
+    background-color: var(--jm-border);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    .bg-\[\#DCDCDA\] {
+    background-color: var(--jm-border-strong);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(.bg-neutral-100, .bg-neutral-200) {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    .bg-neutral-300 {
+    background-color: rgba(255, 255, 255, 0.25);
+  }
+
+  /* Small dark bullet dots inside light-section lists */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50))
+    span:is(.bg-\[\#0B0B0C\], .bg-neutral-900).h-1\.5 {
+    background-color: var(--jm-text-muted);
+  }
+
+  /* Dark CTA buttons & active tabs inside light sections: add subtle edge so they stay crisp */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(a, button, span):is(.bg-\[\#0B0B0C\], .bg-neutral-900, .bg-neutral-800) {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+
+  /* 6. Borders & dividers -> rgba(255, 255, 255, 0.08) */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50)):is(
+      .border-\[\#E5E5E2\],
+      .border-neutral-200
+    ),
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(
+      .border-\[\#E5E5E2\],
+      .border-\[\#DCDCDA\],
+      .border-neutral-200,
+      .border-neutral-100
+    ) {
+    border-color: var(--jm-border);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(.divide-\[\#E5E5E2\], .divide-neutral-100)
+    > :not(:first-child) {
+    border-color: var(--jm-border);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(.border-\[\#D4D4D0\], .border-neutral-300) {
+    border-color: var(--jm-border-strong);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(.border-\[\#0B0B0C\], .border-neutral-900) {
+    border-color: var(--jm-border-accent-hover);
+  }
+
+  /* 7. Typography inside light/beige sections */
+  /* Headings & strong ink -> #f2f2f2 */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50, div.mx-auto))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(
+      .text-\[\#0B0B0C\],
+      .text-\[\#111111\],
+      .text-\[\#1A1A1C\],
+      .text-neutral-900,
+      .text-black
+    ) {
+    color: var(--jm-text-heading);
+  }
+
+  /* Journal article drop cap */
+  :where(html[data-theme='dark'] #main-content > article.bg-white > div.bg-white)
+    .first-letter\:text-\[\#0B0B0C\]::first-letter {
+    color: var(--jm-text-heading);
+  }
+
+  /* Body text -> #d6d6d6 */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50, div.mx-auto))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(
+      .text-\[\#262629\],
+      .text-\[\#27272A\],
+      .text-\[\#3A3A3E\],
+      .text-\[\#4A4A4E\],
+      .text-neutral-800,
+      .text-neutral-700,
+      .text-neutral-600
+    ) {
+    color: var(--jm-text-body);
+  }
+
+  /* Muted text -> #9a9a9a */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50, div.mx-auto))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(
+      .text-\[\#5C5C60\],
+      .text-\[\#6B7280\],
+      .text-\[\#78787E\],
+      .text-neutral-500,
+      .text-neutral-400
+    ) {
+    color: var(--jm-text-muted);
+  }
+
+  /* Underline decoration color */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white))
+    :is(.decoration-\[\#C8C8C4\], .decoration-neutral-300) {
+    text-decoration-color: rgba(255, 255, 255, 0.28);
+  }
+
+  /* 8. Hover & focus states inside light/beige sections */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(
+      .hover\:bg-\[\#F6F6F4\],
+      .hover\:bg-white,
+      .hover\:bg-neutral-50,
+      .hover\:bg-neutral-100,
+      .hover\:bg-neutral-200,
+      .hover\:bg-neutral-200\/60,
+      .hover\:bg-\[\#0B0B0C\]
+    ):hover {
+    background-color: var(--jm-surface-hover);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(
+      .hover\:border-\[\#0B0B0C\],
+      .hover\:border-neutral-900,
+      .hover\:border-neutral-500,
+      .hover\:border-neutral-400
+    ):hover {
+    border-color: var(--jm-border-accent-hover);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *):not(.bg-\[\#0D0D10\] *)):is(
+      .hover\:text-\[\#0B0B0C\],
+      .hover\:text-neutral-900,
+      .hover\:text-neutral-700,
+      .hover\:text-black
+    ):hover {
+    color: var(--jm-text-heading);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, article.bg-white > div.bg-white, div.bg-neutral-100, main.bg-neutral-50))
+    :where(:not([role='dialog']):not([role='dialog'] *)):is(
+      .focus\:border-\[\#0B0B0C\],
+      .focus\:border-neutral-900,
+      .focus\:border-black
+    ):focus {
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  /* 9. Semantic status alerts & badges inside light/beige sections */
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, main.bg-neutral-50))
+    :is(.bg-emerald-50, .bg-emerald-50\/70, .bg-emerald-100) {
+    background-color: rgba(16, 185, 129, 0.14);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, main.bg-neutral-50))
+    :is(.border-emerald-200, .border-emerald-300) {
+    border-color: rgba(52, 211, 153, 0.32);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, main.bg-neutral-50))
+    :is(.text-emerald-700, .text-emerald-800, .text-emerald-900, .text-emerald-950) {
+    color: #a7f3d0;
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, main.bg-neutral-50))
+    .bg-red-50 {
+    background-color: rgba(239, 68, 68, 0.14);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, main.bg-neutral-50))
+    :is(.border-red-200, .border-red-300) {
+    border-color: rgba(248, 113, 113, 0.34);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, main.bg-neutral-50))
+    :is(.text-red-700, .text-red-800, .text-red-950) {
+    color: #fecaca;
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, main.bg-neutral-50))
+    :is(.bg-amber-50, .bg-amber-50\/20, .bg-amber-100) {
+    background-color: rgba(245, 158, 11, 0.14);
+  }
+
+  :where(html[data-theme='dark'] #main-content > :is(section.bg-white, section.bg-\[\#F6F6F4\], section.bg-neutral-50, main.bg-neutral-50))
+    .text-amber-800 {
+    color: #fde68a;
+  }
+}
+
+@keyframes joopmanKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes joopmanKenBurnsBanner {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.joopman-ken-burns {
+  animation: joopmanKenBurns 6.2s ease-out forwards;
+  will-change: transform;
+}
+
+.joopman-ken-burns-banner {
+  animation: joopmanKenBurnsBanner 7.2s ease-out forwards;
+  will-change: transform;
+}
+
+.joopman-ken-burns-paused {
+  animation-play-state: paused;
+}
+
+@keyframes joopmanTopoDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-96px, -72px, 0);
+  }
+}
+
+.joopman-topo-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 72% at 50% 50%,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.95) 54%,
+    rgba(0, 0, 0, 0) 97%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 72% at 50% 50%,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.95) 54%,
+    rgba(0, 0, 0, 0) 97%
+  );
+}
+
+.joopman-topo-drift {
+  background-image: url('/assets/textures/joopman-topo-lines.png');
+  background-repeat: repeat;
+  background-size: 900px auto;
+  filter: var(--jm-topo-filter);
+  animation: joopmanTopoDrift 90s ease-in-out infinite alternate;
+  will-change: transform;
+  transition: opacity 250ms ease, filter 250ms ease;
+}
+
+.joopman-topo-surface-white {
+  opacity: var(--jm-topo-opacity-white);
+}
+
+.joopman-topo-surface-beige {
+  opacity: var(--jm-topo-opacity-beige);
+}
+
+/* Architectural hover micro-interactions */
+.jm-link-underline {
+  position: relative;
+}
+
+.jm-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jm-link-underline:hover::after,
+  .jm-link-underline:focus-visible::after,
+  .group:hover .jm-link-underline::after {
+    transform: scaleX(1);
+  }
+}
+
+.jm-btn {
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jm-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .jm-btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .jm-btn > svg.lucide-arrow-right,
+  .jm-btn > svg.lucide-arrow-up-right,
+  .jm-btn > svg.jm-arrow {
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .jm-btn:hover:not(:disabled) > svg.lucide-arrow-right,
+  .jm-btn:hover:not(:disabled) > svg.lucide-arrow-up-right,
+  .jm-btn:hover:not(:disabled) > svg.jm-arrow {
+    transform: translateX(4px);
+  }
+}
+
+.jm-card {
+  transition:
+    box-shadow 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jm-card:hover {
+    box-shadow: 0 14px 32px -14px rgba(11, 11, 12, 0.12);
+  }
+
+  html[data-theme='dark'] .jm-card:hover {
+    box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.jm-card-media {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .jm-card-media,
+  .jm-card:hover .jm-card-media {
+    transform: scale(1.02);
+  }
+}
+
+/* JOOPMAN Three-Bar Robotic Piston Loader & Frosted Overlays */
+@keyframes jmBarYellow {
+  0% {
+    transform: translateY(0);
+  }
+  9.7%,
+  41.4% {
+    transform: translateY(-10px);
+  }
+  51%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes jmBarGreen {
+  0%,
+  13.8% {
+    transform: translateY(0);
+  }
+  23.4%,
+  55.2% {
+    transform: translateY(10px);
+  }
+  64.8%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes jmBarRed {
+  0%,
+  27.6% {
+    transform: translateY(0);
+  }
+  37.2%,
+  69% {
+    transform: translateY(-10px);
+  }
+  78.6%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes jmBarReducedPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.jm-loader-bar {
+  will-change: transform;
+}
+
+.jm-loader-bar-yellow {
+  animation: jmBarYellow 2.9s cubic-bezier(0.7, 0, 0.3, 1.25) infinite;
+}
+
+.jm-loader-bar-green {
+  animation: jmBarGreen 2.9s cubic-bezier(0.7, 0, 0.3, 1.25) infinite;
+}
+
+.jm-loader-bar-red {
+  animation: jmBarRed 2.9s cubic-bezier(0.7, 0, 0.3, 1.25) infinite;
+}
+
+.jm-loading-overlay {
+  background-color: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme='dark'] .jm-loading-overlay {
+  background-color: rgba(15, 16, 18, 0.7);
+}
+
+.jm-form-overlay {
+  background-color: rgba(246, 246, 244, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+html[data-theme='dark'] .jm-form-overlay {
+  background-color: rgba(27, 29, 33, 0.8);
+}
+
+@keyframes jmBtnSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.jm-btn-spinner {
+  animation: jmBtnSpin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .joopman-ken-burns,
+  .joopman-ken-burns-banner,
+  .joopman-topo-drift {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .jm-btn:hover:not(:disabled),
+  .jm-btn:hover:not(:disabled) > svg,
+  .group:hover .jm-card-media,
+  .jm-card:hover .jm-card-media,
+  .jm-link-underline::after {
+    transform: none !important;
+  }
+
+  *:not(.jm-loader-bar),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .jm-btn-spinner {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .jm-loader .jm-loader-bar {
+    transform: none !important;
+    animation: jmBarReducedPulse 1.8s ease-in-out infinite !important;
+  }
+}

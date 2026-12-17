@@ -1,0 +1,91 @@
+Replace every generic or placeholder product image on the JOOPMAN Products page with the correctly labelled image supplied in the uploaded JOOPMAN product-catalog folder.
+
+IMAGE MATCHING
+- Match each image to the product using its filename.
+- Do not rename products incorrectly.
+- Do not stretch, distort, recolor, crop or place text over any image.
+- Preserve the white background and consistent square presentation.
+- Use object-fit: contain so the complete product remains visible.
+- Add concise alt text using the exact product name.
+- Optimize images for fast loading without visible quality loss.
+
+PRODUCT AVAILABILITY
+Always mark these three core product groups as AVAILABLE:
+
+1. Solid Concrete Blocks — selectable sizes: 5-inch, 6-inch and 9-inch
+2. Hollow Concrete Blocks — selectable sizes: 5-inch, 6-inch and 9-inch
+3. Concrete Paving Blocks
+
+Mark every other product as PREORDER:
+
+- Split-Face Concrete Block
+- Bullnose Concrete Block
+- Partition Concrete Block
+- Fly-Ash Concrete Block
+- Autoclaved Aerated Concrete Block
+- Cellular Lightweight Concrete Block
+- Expanded Lightweight Concrete Block
+- Stretcher Concrete Block
+- Pillar Concrete Block
+- Lintel Concrete Block
+- Jamb Concrete Block
+- Column Concrete Block
+- Corner Concrete Block
+- Precast Concrete Kerb
+
+PRODUCT CARD DESIGN
+Keep each product card simple and clean. Show only:
+
+- Product image
+- Product name
+- One short description
+- Available size selector where applicable
+- Availability badge: AVAILABLE or PREORDER
+- Quantity field
+- ORDER NOW button for available products
+- REQUEST PREORDER button for preorder products
+
+Use short descriptions only:
+
+- Solid Concrete Block: Dense concrete block for durable wall construction.
+- Hollow Concrete Block: Strong, practical block for efficient wall construction.
+- Concrete Paving Block: Durable concrete paving unit for walkways and outdoor surfaces.
+- Split-Face Concrete Block: Decorative block with a naturally textured exposed face.
+- Bullnose Concrete Block: Concrete block with a smooth rounded edge for finished corners.
+- Partition Concrete Block: Narrow block designed for internal partition walls.
+- Fly-Ash Concrete Block: Uniform masonry block produced with a fly-ash-based concrete blend.
+- Autoclaved Aerated Concrete Block: Lightweight masonry block with a fine aerated structure.
+- Cellular Lightweight Concrete Block: Lightweight concrete block with a cellular internal structure.
+- Expanded Lightweight Concrete Block: Lightweight block made with expanded aggregate.
+- Stretcher Concrete Block: Standard block used along straight wall sections.
+- Pillar Concrete Block: Block designed for constructing masonry pillars.
+- Lintel Concrete Block: Channel-shaped block used to form reinforced lintels.
+- Jamb Concrete Block: Block designed for the sides of door and window openings.
+- Column Concrete Block: Concrete block used to form reinforced columns.
+- Corner Concrete Block: Finished-end block designed for wall corners.
+- Precast Concrete Kerb: Durable precast unit for road, driveway and landscape edges.
+
+ORDERING
+- Available products may use the existing simple order-request form.
+- Preorder products must use the same form but clearly state PREORDER REQUEST.
+- Require product, size when applicable, quantity, customer name and phone number.
+- Email remains optional.
+- Send completed requests securely to the configured JOOPMAN order email.
+- The only email address visibly displayed anywhere on the website must be contact@joopman.co.
+- Do not expose email credentials or API keys in frontend code.
+- Do not add online payment or a shopping cart.
+
+PRESERVATION RULES
+- Do not change the homepage.
+- Do not alter existing fonts, colors, navigation, Journal, newsletter or unrelated pages.
+- Do not invent prices, dimensions, strength ratings, standards or certifications.
+- Keep the Products page responsive, minimal and easy to use on mobile.
+
+FINAL CHECK
+- Confirm every generic product image has been replaced.
+- Confirm every filename is matched to the correct product.
+- Confirm Solid Blocks, Hollow Blocks and Paving Blocks are AVAILABLE.
+- Confirm every other product is PREORDER.
+- Confirm descriptions are short and clean.
+- Confirm no image is cropped or distorted.
+
