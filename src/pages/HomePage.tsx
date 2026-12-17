@@ -33,13 +33,24 @@ const CORE_SLUGS = [
 
 export function HomePage() {
   const { cms } = useCms();
+  const posterRef = useRef<HTMLImageElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
+  const [isPosterReady, setIsPosterReady] = useState(false);
+  const [isVideoReady, setIsVideoReady] = useState(false);
 
   // Guarantee autoplay triggers smoothly on mount with muted property
   useEffect(() => {
+    const imgEl = posterRef.current;
+    if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+      setIsPosterReady(true);
+    }
+
     const el = videoRef.current;
     if (!el) return;
+    if (el.readyState >= 2) {
+      setIsVideoReady(true);
+    }
     el.muted = true;
     el.play()
       .then(() => setIsVideoPlaying(true))
@@ -97,6 +108,21 @@ export function HomePage() {
       >
         <div className="absolute inset-0 z-0 overflow-hidden">
           <ParallaxFrame mode="hero" maxOffset={40} className="h-full w-full">
+            {videoPoster && (
+              <img
+                ref={posterRef}
+                src={videoPoster}
+                alt=""
+                aria-hidden="true"
+                fetchPriority="high"
+                decoding="async"
+                onLoad={() => setIsPosterReady(true)}
+                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[400ms] ease-out ${
+                  isPosterReady ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            )}
+
             <video
               ref={videoRef}
               autoPlay
@@ -104,20 +130,16 @@ export function HomePage() {
               loop
               playsInline
               poster={videoPoster}
-              className="h-full w-full object-cover object-center"
+              onLoadedData={() => setIsVideoReady(true)}
+              onCanPlay={() => setIsVideoReady(true)}
+              className={`relative h-full w-full object-cover object-center transition-opacity duration-[400ms] ease-out ${
+                isVideoReady ? 'opacity-100' : 'opacity-0'
+              }`}
               aria-hidden="true"
             >
               <source src={videoMp4Src} type="video/mp4" />
               <source src={videoMovSrc} type="video/quicktime" />
             </video>
-
-            <div className="absolute inset-0 -z-10">
-              <ArchitecturalVisual
-                visualKey={cms.hero.visualKey}
-                alt={cms.hero.visualAlt}
-                aspectClassName="h-full w-full"
-              />
-            </div>
           </ParallaxFrame>
 
           <div
