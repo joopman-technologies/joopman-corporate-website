@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
 import {
   validateContactPayload,
   validateNewsletterPayload,
@@ -314,6 +313,8 @@ export async function createApp() {
     /\.(?:js|mjs|cjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|eot|otf|json|xml|txt|pdf|mp4|webm|ogg|mp3|wav)$/i;
 
   if (!isProd) {
+    // Vite is loaded only in development so production/serverless bundles never need it.
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
