@@ -671,9 +671,9 @@ export const DEFAULT_CMS_DATA: CmsData = {
   seo: [
     {
       path: '/',
-      title: 'JOOPMAN — Design, Infrastructure & Technology',
+      title: 'JOOPMAN — Engineering the Future of Built Environments',
       description:
-        'JOOPMAN — Design, Infrastructure & Technology. An integrated built-environment group operating across the United States, Nigeria and South Africa.',
+        'JOOPMAN — Engineering the Future of Built Environments. An integrated design, infrastructure and technology group operating across the United States, Nigeria and South Africa.',
     },
     {
       path: '/about',

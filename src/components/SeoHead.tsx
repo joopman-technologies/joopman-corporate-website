@@ -14,11 +14,11 @@ export function SeoHead({ title, description }: SeoHeadProps) {
   useEffect(() => {
     const matchedSeo = cms.seo?.find((entry) => entry.path === location.pathname);
     const resolvedTitle =
-      title || matchedSeo?.title || 'JOOPMAN — Design, Infrastructure & Technology';
+      title || matchedSeo?.title || 'JOOPMAN — Engineering the Future of Built Environments';
     const resolvedDesc =
       description ||
       matchedSeo?.description ||
-      'JOOPMAN — Design, Infrastructure & Technology. An integrated built-environment group operating across the United States, Nigeria and South Africa.';
+      'JOOPMAN — Engineering the Future of Built Environments. An integrated design, infrastructure and technology group operating across the United States, Nigeria and South Africa.';
 
     document.title = resolvedTitle;
 
@@ -37,7 +37,7 @@ export function SeoHead({ title, description }: SeoHeadProps) {
     setMeta('meta[property="og:description"]', 'property', 'og:description', resolvedDesc);
     const existingOgImage = document.head.querySelector<HTMLMetaElement>('meta[property="og:image"]');
     if (!existingOgImage || !existingOgImage.content.trim()) {
-      setMeta('meta[property="og:image"]', 'property', 'og:image', '/icon-512.png');
+      setMeta('meta[property="og:image"]', 'property', 'og:image', 'https://joopman.co/og-image.jpg');
     }
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', resolvedTitle);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', resolvedDesc);
