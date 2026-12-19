@@ -164,13 +164,13 @@ export function HomePage() {
               DESIGN. DELIVER. DIGITISE.
             </p>
 
-            <div className="mt-4 sm:mt-5 text-[clamp(2.75rem,7vw,5.75rem)] leading-[1.04]">
+            <h1 className="mt-4 sm:mt-5 text-[clamp(2.1rem,5vw,4.5rem)] leading-[1.06]">
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span
                   className="text-white font-[200] tracking-tight"
                   style={{ fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif' }}
                 >
-                  Shaping the
+                  Engineering the Future of
                 </span>
 
                 <span className="relative inline-block pb-3 pr-2">
@@ -182,7 +182,7 @@ export function HomePage() {
                       textShadow: '0 2px 14px rgba(0,0,0,0.6)',
                     }}
                   >
-                    World.
+                    Built Environments.
                   </span>
 
                   <svg
@@ -212,7 +212,7 @@ export function HomePage() {
                   </svg>
                 </span>
               </div>
-            </div>
+            </h1>
 
             <div className="mt-8 sm:mt-11" onClick={(e) => e.stopPropagation()}>
               <Link
