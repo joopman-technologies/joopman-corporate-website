@@ -30,6 +30,8 @@ export function CareerDetailPage() {
 
   if (!position) {
     return (
+      <>
+      <SeoHead title="Position Not Found | JOOPMAN" noindex />
       <div className="mx-auto max-w-[1380px] px-6 py-24 text-center lg:px-12">
         <h1 className="font-display text-3xl font-semibold text-neutral-900">Position Not Found</h1>
         <p className="mt-4 text-sm text-neutral-600">
@@ -43,6 +45,7 @@ export function CareerDetailPage() {
           <span>Back to All Careers</span>
         </Link>
       </div>
+      </>
     );
   }
 

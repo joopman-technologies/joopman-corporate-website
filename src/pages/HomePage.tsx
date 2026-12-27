@@ -92,9 +92,8 @@ export function HomePage() {
     : cms.projects.filter((p) => p.id !== leadProject?.id)
   ).slice(0, 4);
 
-  const videoPoster = cms.hero.videoPoster || '/assets/aistudio/timeline_poster.jpg';
-  const videoMp4Src = cms.hero.videoUrl || '/assets/aistudio/Timeline_1_871d58b3.mp4';
-  const videoMovSrc = '/assets/aistudio/Timeline_1_871d58b3.mov';
+  const videoPoster = cms.hero.videoPoster || '/assets/aistudio/timeline_poster.webp';
+  const videoMp4Src = cms.hero.videoUrl || '/assets/aistudio/joopman-hero-720.mp4';
 
   return (
     <>
@@ -138,7 +137,6 @@ export function HomePage() {
               aria-hidden="true"
             >
               <source src={videoMp4Src} type="video/mp4" />
-              <source src={videoMovSrc} type="video/quicktime" />
             </video>
           </ParallaxFrame>
 
@@ -402,6 +400,15 @@ export function HomePage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </RevealBlock>
+
+          {!leadProject && (
+            <RevealBlock delay={0.06}>
+              <p className="mt-10 max-w-2xl text-base leading-relaxed text-[#3A3A3E]">
+                Project case studies are coming soon. We publish a project here only once its details
+                are verified.
+              </p>
+            </RevealBlock>
+          )}
 
           {leadProject && (
             <RevealBlock delay={0.06}>

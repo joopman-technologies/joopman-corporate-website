@@ -3,8 +3,10 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig } from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ isSsrBuild }) => {
   return {
+    // Server builds (pre-render entry, API server) do not need a copy of public/.
+    build: { copyPublicDir: !isSsrBuild },
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

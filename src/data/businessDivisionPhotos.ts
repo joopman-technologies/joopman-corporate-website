@@ -28,7 +28,7 @@ const DIVISION_PHOTOS_BY_SLUG: Record<string, DivisionPhotoSlide[]> = {
   construction: [
     {
       id: 'joopman-site-lift-01',
-      src: '/assets/team/joopman-site-lift-01.jpg',
+      src: '/assets/team/joopman-site-lift-01.webp',
       alt: 'JOOPMAN engineer in full safety kit in an aerial lift basket beside bridge pylons, Miami skyline behind',
       caption: 'Working at height, Miami',
       objectPositionClass: 'object-[center_30%]',
@@ -63,7 +63,7 @@ const DIVISION_PHOTOS_BY_SLUG: Record<string, DivisionPhotoSlide[]> = {
   'project-and-construction-management': [
     {
       id: 'joopman-site-lift-02',
-      src: '/assets/team/joopman-site-lift-02.jpg',
+      src: '/assets/team/joopman-site-lift-02.webp',
       alt: 'JOOPMAN site engineer in hard hat with JOOPMAN sticker, safety glasses and hi-vis vest on an aerial lift',
       caption: 'Our people on site',
       objectPositionClass: 'object-[center_30%]',
@@ -169,7 +169,7 @@ const DIVISION_PHOTOS_BY_SLUG: Record<string, DivisionPhotoSlide[]> = {
   'construction-engineering-inspection': [
     {
       id: 'joopman-site-lift-03',
-      src: '/assets/team/joopman-site-lift-03.jpg',
+      src: '/assets/team/joopman-site-lift-03.webp',
       alt: 'JOOPMAN inspector in hard hat, safety glasses, hi-vis vest and fall-arrest harness working from an aerial lift beside bridge pylons in Miami',
       caption: 'JOOPMAN CEI team on site, Miami',
       objectPositionClass: 'object-[center_30%]',

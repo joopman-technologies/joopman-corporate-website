@@ -198,7 +198,6 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   if (!isOpen) return null;
 
   const quickQueries = [
-    'EVEN Hotel Miami',
     'CEI Inspection',
     'Building Products',
     'BIM',
@@ -297,6 +296,9 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                 <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-neutral-400">
                   FEATURED PORTFOLIO
                 </p>
+                {cms.projects.length === 0 ? (
+                  <p className="text-sm text-neutral-400">Project case studies are coming soon.</p>
+                ) : (
                 <ul className="space-y-2.5 text-sm">
                   {cms.projects.slice(0, 4).map((p) => (
                     <li key={p.id}>
@@ -310,6 +312,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                     </li>
                   ))}
                 </ul>
+                )}
               </div>
 
               <div>

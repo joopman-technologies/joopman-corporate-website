@@ -342,7 +342,36 @@ export async function createApp() {
     });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir, { index: 'index.html' }));
+    // Old address of the CEI division page: permanent redirect to the main address.
+    app.get(['/services/construction-engineering-inspection', '/services/construction-engineering-inspection/'], (_req, res) => {
+      res.redirect(301, '/businesses/construction-engineering-inspection');
+    });
+    // Remove trailing slashes so each page has one address (/about/ -> /about).
+    app.use((req, res, next) => {
+      if (req.path.length > 1 && req.path.endsWith('/') && !req.path.startsWith('/api')) {
+        const query = req.originalUrl.slice(req.path.length);
+        res.redirect(301, req.path.replace(/\/+$/, '') + query);
+        return;
+      }
+      next();
+    });
+    // Pre-rendered pages are dist/<path>.html, so /about serves dist/about.html.
+    // Checked first because /businesses has both businesses.html and a businesses/ folder.
+    app.use((req, res, next) => {
+      if ((req.method !== 'GET' && req.method !== 'HEAD') || req.path === '/' || path.extname(req.path)) {
+        next();
+        return;
+      }
+      const file = path.join(distDir, `${req.path.replace(/^\/+/, '')}.html`);
+      if (!file.startsWith(distDir + path.sep)) {
+        next();
+        return;
+      }
+      res.sendFile(file, (err) => {
+        if (err) next();
+      });
+    });
+    app.use(express.static(distDir, { index: 'index.html', redirect: false }));
 
     app.get(/.*/, (req, res, next) => {
       if (req.path === '/api' || req.path.startsWith('/api/')) {
@@ -353,7 +382,8 @@ export async function createApp() {
         res.status(404).end();
         return;
       }
-      res.sendFile(path.join(distDir, 'index.html'));
+      // Unknown address: real 404 status with the pre-rendered "page not found" page.
+      res.status(404).sendFile(path.join(distDir, '404.html'));
     });
   }
 

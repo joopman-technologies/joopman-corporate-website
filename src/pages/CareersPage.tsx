@@ -390,7 +390,7 @@ export function CareersPage() {
               <div className="mt-8 border-t border-neutral-200 pt-6">
                 <div className="flex items-center gap-3 text-xs text-neutral-600">
                   <Building2 className="h-4 w-4 text-[#FFC400]" />
-                  <span>JOOPMAN Talent Acquisition • submissions recorded locally</span>
+                  <span>JOOPMAN Talent Acquisition • applications are sent to our team by email</span>
                 </div>
               </div>
             </RevealBlock>

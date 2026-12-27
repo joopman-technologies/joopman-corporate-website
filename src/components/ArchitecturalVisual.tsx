@@ -497,6 +497,8 @@ function renderVisualSvg(key: string) {
         <img
           src="/assets/aistudio/082977c5efa30dd2864b95b98fd2ec9b_d71d3b0f.jpg"
           alt="3D Building Information Modeling and Virtual Design and Construction coordination"
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover"
         />
       );

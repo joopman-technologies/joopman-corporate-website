@@ -314,6 +314,7 @@ export function CeiServicePage() {
             </StaggerGrid>
           </div>
 
+          {ceinspectorPlatform && (
           <RevealBlock delay={0.1}>
             <div className="jm-card mt-10 flex flex-wrap items-center justify-between gap-4 border border-[#E5E5E2] bg-[#F6F6F4] px-6 py-4">
               <div className="flex flex-wrap items-center gap-3.5">
@@ -350,6 +351,7 @@ export function CeiServicePage() {
               </a>
             </div>
           </RevealBlock>
+          )}
         </div>
       </RevealSection>
 

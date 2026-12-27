@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React, { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, StaticRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { CmsProvider } from './context/CmsContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -75,6 +75,7 @@ const NotFoundPage = lazy(() =>
 );
 
 function dismissBootLoader() {
+  if (typeof document === 'undefined') return;
   const bootEl = document.getElementById('joopman-boot-loader');
   if (!bootEl) return;
   bootEl.classList.add('is-fading');
@@ -92,7 +93,19 @@ function BootLoaderDismiss() {
   return null;
 }
 
-export default function App() {
+interface AppProps {
+  /** Set only during build-time pre-rendering: the address being rendered. */
+  location?: string;
+}
+
+function AppRouter({ location, children }: { location?: string; children: React.ReactNode }) {
+  if (location !== undefined) {
+    return <StaticRouter location={location}>{children}</StaticRouter>;
+  }
+  return <BrowserRouter>{children}</BrowserRouter>;
+}
+
+export default function App({ location }: AppProps = {}) {
   useEffect(() => {
     const safetyTimer = window.setTimeout(dismissBootLoader, 4000);
     return () => window.clearTimeout(safetyTimer);
@@ -103,7 +116,7 @@ export default function App() {
       <ThemeProvider>
         <CmsProvider>
           <LoadingProvider>
-            <BrowserRouter>
+            <AppRouter location={location}>
               <Layout>
                 <Suspense fallback={<SuspenseLoadingSignal />}>
                   <BootLoaderDismiss />
@@ -112,7 +125,10 @@ export default function App() {
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/businesses" element={<BusinessesPage />} />
                     <Route path="/businesses/construction-engineering-inspection" element={<CeiServicePage />} />
-                    <Route path="/services/construction-engineering-inspection" element={<CeiServicePage />} />
+                    <Route
+                      path="/services/construction-engineering-inspection"
+                      element={<Navigate to="/businesses/construction-engineering-inspection" replace />}
+                    />
                     <Route path="/businesses/:slug" element={<BusinessDetailPage />} />
                     <Route path="/projects" element={<ProjectsPage />} />
                     <Route path="/projects/:slug" element={<ProjectDetailPage />} />
@@ -136,7 +152,7 @@ export default function App() {
                   </Routes>
                 </Suspense>
               </Layout>
-            </BrowserRouter>
+            </AppRouter>
           </LoadingProvider>
         </CmsProvider>
       </ThemeProvider>

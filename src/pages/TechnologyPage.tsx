@@ -178,9 +178,18 @@ export function TechnologyPage() {
               Connected Project Tracking
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[#3A3A3E] sm:text-lg">
-              Our platforms connect the field, the factory and the office. JOOPR tracks factory
-              operations, orders and customers; CEinspector tracks inspections and field reports;
-              site robotics feed progress data into both.
+              {ceinspectorPlatform ? (
+                <>
+                  Our platforms connect the field, the factory and the office. JOOPR tracks factory
+                  operations, orders and customers; CEinspector tracks inspections and field reports;
+                  site robotics feed progress data into both.
+                </>
+              ) : (
+                <>
+                  Our platforms connect the field, the factory and the office. JOOPR tracks factory
+                  operations, orders and customers; site robotics feed progress data into it.
+                </>
+              )}
             </p>
           </RevealBlock>
 
@@ -208,6 +217,8 @@ export function TechnologyPage() {
               <ArrowRight className="hidden h-5 w-5 md:block" />
             </div>
 
+            {ceinspectorPlatform && (
+              <>
             {/* Step 2: CEinspector */}
             <StaggerItem className="flex flex-1">
               <a
@@ -239,6 +250,9 @@ export function TechnologyPage() {
               <ArrowRight className="hidden h-5 w-5 md:block" />
             </div>
 
+              </>
+            )}
+
             {/* Step 3: JOOPR */}
             <StaggerItem className="flex flex-1">
               <a
@@ -248,7 +262,9 @@ export function TechnologyPage() {
                 className="jm-card group flex w-full flex-col justify-between border border-[#E5E5E2] bg-[#F6F6F4] p-7 transition-colors hover:border-[#0B0B0C] hover:bg-white"
               >
                 <div className="flex min-h-[16px] items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[#E05206]">03</span>
+                  <span className="font-mono text-xs font-semibold text-[#E05206]">
+                    {ceinspectorPlatform ? '03' : '02'}
+                  </span>
                   <ArrowUpRight
                     className="h-4 w-4 text-[#5C5C60] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:text-[#E05206]"
                     aria-hidden="true"
