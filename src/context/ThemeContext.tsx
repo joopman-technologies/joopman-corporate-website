@@ -1,4 +1,7 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+
+// useLayoutEffect warns during server rendering; fall back to useEffect there.
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 export type Theme = 'light' | 'dark';
 
@@ -14,6 +17,7 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 function getStoredTheme(): Theme | null {
+  if (typeof window === 'undefined') return null;
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (stored === 'dark' || stored === 'light') {
@@ -62,16 +66,29 @@ function applyThemeToDom(theme: Theme, animate: boolean, timerRef: React.Mutable
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
+  // Start as 'light' so the browser's first render matches the pre-rendered HTML, then switch
+  // to the visitor's real theme before the first paint. The inline script in index.html has
+  // already applied the right colours to the page, so nothing flashes.
+  const [theme, setThemeState] = useState<Theme>('light');
   const transitionTimerRef = useRef<number | null>(null);
-  const isFirstMountRef = useRef(true);
+  const lastAppliedRef = useRef<Theme | null>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const actual = getInitialTheme();
+    lastAppliedRef.current = actual;
+    if (actual !== 'light') setThemeState(actual);
+  }, []);
+
+  const firstRunRef = useRef(true);
 
   useEffect(() => {
-    if (isFirstMountRef.current) {
-      isFirstMountRef.current = false;
-      applyThemeToDom(theme, false, transitionTimerRef);
+    // The inline script in index.html already set the page theme before React loaded.
+    if (firstRunRef.current) {
+      firstRunRef.current = false;
       return;
     }
+    if (lastAppliedRef.current === theme) return;
+    lastAppliedRef.current = theme;
     applyThemeToDom(theme, true, transitionTimerRef);
   }, [theme]);
 

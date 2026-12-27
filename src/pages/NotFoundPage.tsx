@@ -8,6 +8,7 @@ export function NotFoundPage() {
       <SeoHead
         title="404 — Page Not Found | JOOPMAN"
         description="The requested page could not be located on JOOPMAN Corporate."
+        noindex
       />
 
       <section className="flex min-h-[70vh] items-center bg-[#0B0B0C] py-24 text-white">

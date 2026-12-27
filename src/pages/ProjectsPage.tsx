@@ -108,14 +108,16 @@ export function ProjectsPage() {
               Selected Works &amp; Portfolio.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">
-              Featured hospitality, commercial, and multi-discipline works
-              demonstrating JOOPMAN’s comprehensive planning and construction capabilities.
+              {cms.projects.length > 0
+                ? 'Featured hospitality, commercial, and multi-discipline works demonstrating JOOPMAN’s comprehensive planning and construction capabilities.'
+                : 'Selected JOOPMAN projects will be published here once their details are verified.'}
             </p>
           </RevealBlock>
         </div>
       </section>
 
-      {/* Filter & Search Bar */}
+      {/* Filter & Search Bar (hidden while there are no published projects) */}
+      {cms.projects.length > 0 && (
       <section aria-label="Portfolio summary and filters" className="relative isolate overflow-hidden border-b border-[#E5E5E2] bg-[#F6F6F4] py-6 lg:py-8">
         <TopoBackgroundLayer surface="beige" delaySeconds={12} />
         <div className="relative z-10 mx-auto max-w-[1380px] px-6 lg:px-12 space-y-5">
@@ -204,11 +206,13 @@ export function ProjectsPage() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
             <div className="flex items-center gap-4">
+              {cms.projects.length > 0 && (
               <p className="font-mono text-xs text-[#5C5C60] tabular-nums">
                 {showFilterControls
                   ? `SHOWING ${filteredProjects.length} OF ${cms.projects.length} ${cms.projects.length === 1 ? 'PROJECT' : 'PROJECTS'}`
                   : `${cms.projects.length} ${cms.projects.length === 1 ? 'FEATURED PROJECT' : 'FEATURED PROJECTS'}`}
               </p>
+              )}
               {hasActiveFilters && (
                 <button
                   type="button"
@@ -259,12 +263,29 @@ export function ProjectsPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Portfolio Results */}
       <section className="relative isolate overflow-hidden bg-white py-16 lg:py-24">
         <TopoBackgroundLayer surface="white" delaySeconds={46} />
         <div className="relative z-10 mx-auto max-w-[1380px] px-6 lg:px-12">
-          {filteredProjects.length === 0 ? (
+          {cms.projects.length === 0 ? (
+            <div className="border border-[#E5E5E2] bg-[#F6F6F4] p-12 text-center">
+              <h2 className="text-xl font-semibold text-[#0B0B0C]">
+                Project case studies are coming soon.
+              </h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-[#5C5C60]">
+                We publish a project here only once its details are verified. To discuss your own
+                project in the meantime, contact our team.
+              </p>
+              <Link
+                to="/contact"
+                className="jm-btn mt-6 inline-flex min-h-[44px] items-center justify-center bg-[#E05206] px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-white transition-colors hover:bg-[#C24504]"
+              >
+                CONTACT US
+              </Link>
+            </div>
+          ) : filteredProjects.length === 0 ? (
             <div className="border border-[#E5E5E2] bg-[#F6F6F4] p-12 text-center">
               <h2 className="text-xl font-semibold text-[#0B0B0C]">
                 No projects match your current filters.

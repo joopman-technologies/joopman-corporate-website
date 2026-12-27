@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Search, X, ArrowRight, ArrowUpRight, Building2, Compass, Layers, Newspaper, Cpu, Briefcase, Mail, Sun, Moon } from 'lucide-react';
 import { JoopmanLogo } from './JoopmanLogo';
 import { PlatformWordmark } from './PlatformWordmark';
+import { SHOW_CEINSPECTOR, X_PROFILE_URL } from '../lib/siteConfig';
 import { useCms } from '../context/CmsContext';
 import { useTheme } from '../context/ThemeContext';
 
@@ -74,7 +75,9 @@ export const MAIN_NAV_ITEMS: NavSection[] = [
         items: [
           { title: 'BIM & Virtual Design and Construction', href: '/businesses/bim-and-vdc' },
           { title: 'Drone Surveying & Mapping', href: '/businesses/drone-surveying-and-mapping' },
-          { title: 'CEinspector', href: '/technology#platforms', description: 'Inspection Management' },
+          ...(SHOW_CEINSPECTOR
+            ? [{ title: 'CEinspector', href: '/technology#platforms', description: 'Inspection Management' }]
+            : []),
           { title: 'JOOPR', href: '/technology#platforms', description: 'ERP & CRM' },
           { title: 'Robotics & AI', href: '/technology#robotics' },
         ],
@@ -115,7 +118,9 @@ export const MAIN_NAV_ITEMS: NavSection[] = [
     ],
     externalItems: [
       { platformId: 'platform-joopr', title: 'JOOPR', href: 'https://joopr.io' },
-      { platformId: 'platform-ceinspector', title: 'CEinspector', href: 'https://ceinspector.app' },
+      ...(SHOW_CEINSPECTOR
+        ? [{ platformId: 'platform-ceinspector', title: 'CEinspector', href: 'https://ceinspector.app' }]
+        : []),
     ],
   },
   {
@@ -775,7 +780,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
                 LINKEDIN
               </a>
               <a
-                href="https://x.com/joopman.x"
+                href={X_PROFILE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="transition-colors hover:text-[#FFC400]"

@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
+import { HIDDEN_PLATFORM_IDS, HIDDEN_PROJECT_SLUGS } from '../lib/siteConfig';
 import {
   CareerApplication,
   CmsData,
@@ -91,7 +92,9 @@ const CmsContext = createContext<CmsContextValue | undefined>(undefined);
 
 export function CmsProvider({ children }: { children: React.ReactNode }) {
   const [cms, setCms] = useState<CmsData>(() => {
-    if (typeof window !== 'undefined') {
+    // Saved CMS edits are only used by the development editor (/cms). The public site
+    // always shows the content in the code, so every visitor and the pre-rendered HTML match.
+    if (import.meta.env.DEV && typeof window !== 'undefined') {
       try {
         const saved =
           localStorage.getItem(STORAGE_KEY_CMS) ||
@@ -457,6 +460,7 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
   });
 
   useEffect(() => {
+    if (!import.meta.env.DEV) return;
     try {
       localStorage.setItem(STORAGE_KEY_CMS, JSON.stringify(cms));
     } catch {
@@ -596,10 +600,24 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
+  // Hidden projects and platforms stay in the data but never reach the public pages.
+  const publicCms = useMemo<CmsData>(
+    () => ({
+      ...cms,
+      projects: cms.projects.filter((p) => !HIDDEN_PROJECT_SLUGS.has(p.slug)),
+      platforms: cms.platforms.filter((p) => !HIDDEN_PLATFORM_IDS.has(p.id)),
+      businesses: cms.businesses.map((b) => ({
+        ...b,
+        relatedProjectSlugs: b.relatedProjectSlugs.filter((slug) => !HIDDEN_PROJECT_SLUGS.has(slug)),
+      })),
+    }),
+    [cms]
+  );
+
   return (
     <CmsContext.Provider
       value={{
-        cms,
+        cms: publicCms,
         subscribers,
         inquiries,
         applications,

@@ -8,6 +8,7 @@ import { BusinessCardSlideshow } from '../components/BusinessCardSlideshow';
 import { NewsletterSection } from '../components/NewsletterSection';
 import { TopoBackgroundLayer } from '../components/TopoBackgroundLayer';
 import { NotFoundPage } from './NotFoundPage';
+import { canonicalUrl } from '../lib/seo';
 import {
   ImageReveal,
   ParallaxFrame,
@@ -184,7 +185,7 @@ export function JournalArticlePage() {
                       href={`mailto:?subject=${encodeURIComponent(
                         article.title
                       )}&body=${encodeURIComponent(
-                        `${article.title}\n\n${article.summary}\n\n${window.location.href}`
+                        `${article.title}\n\n${article.summary}\n\n${canonicalUrl(`/journal/${article.slug}`)}`
                       )}`}
                       className="jm-btn inline-flex min-h-[38px] items-center border border-[#D4D4D0] bg-white px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#3A3A3E] hover:border-[#0B0B0C] hover:text-[#0B0B0C]"
                     >

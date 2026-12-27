@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { SHOW_CEINSPECTOR, X_PROFILE_URL } from '../lib/siteConfig';
+import { WhatsAppButton } from '../components/WhatsAppButton';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, Send, Check, ShieldCheck, Globe } from 'lucide-react';
 import { useCms, isVerifiedCmsValue, isSeparateRegionalEmail } from '../context/CmsContext';
@@ -27,7 +29,7 @@ const SUBJECT_GROUPS = [
   },
   {
     label: 'Technology',
-    options: ['AI & Robotics', 'JOOPR (ERP / CRM)', 'CEinspector'],
+    options: ['AI & Robotics', 'JOOPR (ERP / CRM)', ...(SHOW_CEINSPECTOR ? ['CEinspector'] : [])],
   },
   {
     label: 'General',
@@ -318,6 +320,8 @@ export function ContactPage() {
                 <p className="mt-1.5 pl-[26px] text-xs leading-relaxed text-neutral-500">
                   Select your region in the form and we will route your enquiry to the right team.
                 </p>
+                {/* Hidden until WHATSAPP_NUMBER is set in src/lib/siteConfig.ts */}
+                <WhatsAppButton className="mt-4" />
               </div>
 
               {/* United States Operations */}
@@ -468,7 +472,7 @@ export function ContactPage() {
                     LINKEDIN
                   </a>
                   <a
-                    href="https://x.com/joopman.x"
+                    href={X_PROFILE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="jm-link-underline text-neutral-800 transition-colors hover:text-[#E05206]"

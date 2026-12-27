@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { X_PROFILE_URL } from '../lib/siteConfig';
 import { isVerifiedCmsValue, isSeparateRegionalEmail, useCms } from '../context/CmsContext';
 import { JoopmanLogo } from './JoopmanLogo';
 import { NewsletterSection } from './NewsletterSection';
@@ -339,7 +340,7 @@ export function Footer() {
                 LINKEDIN
               </a>
               <a
-                href="https://x.com/joopman.x"
+                href={X_PROFILE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="jm-link-underline text-neutral-300 transition-colors hover:text-[#FFC400]"
